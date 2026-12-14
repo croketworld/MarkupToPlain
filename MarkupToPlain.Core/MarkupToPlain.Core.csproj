@@ -3,5 +3,47 @@
     <TargetFramework>net11.0</TargetFramework>
     <AnalysisLevel>latest-all</AnalysisLevel>
     <Nullable>enable</Nullable>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <Title>MarkupToPlain</Title>
+    <Authors>CroketWorld</Authors>
+    <Company>CroketWorld</Company>
+    <Product>MarkupToPlain</Product>
+    <Description>A flexible, extensible markup and document conversion library for .NET 11.
+
+MarkupToPlain provides a unified API to read, clean, inspect and convert structured text and document formats through a shared intermediate document model.
+
+It is part of the Crkw.Tools.Text family of tools and is designed to work independently as a reusable .NET library.
+
+Transform markup text and documents to plain text without markup or to other formats like:
+- XML → HTML.
+- HTML → JSON.
+- JSON ↔ YAML.
+- Markdown ↔ HTML.
+- CSV ↔ JSON.
+- TOML ↔ JSON.
+- ODT → HTML, Markdown, TXT o JSON.
+- ODS → CSV, TSV, JSON o HTML.
+- Google Docs → ODT, DOCX, Markdown, HTML, TXT, PDF, etc</Description>
+    <Copyright>MIT</Copyright>
+    <PackageProjectUrl>https://github.com/croketworld/MarkupToPlain</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/croketworld/MarkupToPlain/master</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackAsTool>False</PackAsTool>
+    <PackageReleaseNotes>Command line options and menú from console</PackageReleaseNotes>
+    <NeutralLanguage>es-ES</NeutralLanguage>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageIcon>MarkupToPlainLogo.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>markup;markup-converter;document-conversion;text-conversion;text-extraction;plain-text;html;html-parser;xml;xml-converter;json;json-converter;jsonl;yaml;toml;markdown;commonmark;csv;tsv;rtf;asciidoc;restructuredtext;opendocument;odf;odt;ods;odp;epub;docx;xlsx;pptx;office;document-processing;format-conversion;cross-format;dotnet;dotnet-library;net11;csharp</PackageTags>
   </PropertyGroup>
+  <ItemGroup>
+    <None Include="..\..\..\..\..\..\Documentos\Croketworld2027\Media\image\CroketWorld\Tools\Crkw.Tools.Text\MarkupToPlain\MarkupToPlainLogo.png">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+    <None Include="..\README.md">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
 </Project>
