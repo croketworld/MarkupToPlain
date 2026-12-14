@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MarkupToPlain.CLI/MarkupToPlain.CLI.csproj" />
+  <Project Path="MarkupToPlain.Core/MarkupToPlain.Core.csproj" />
+</Solution>
