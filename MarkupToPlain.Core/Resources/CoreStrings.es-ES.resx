@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TextProfileNullOrWhitespace" xml:space="preserve">
+    <value>TextProfile no puede ser nulo ni estar en blanco.</value>
+  </data>
+  <data name="UnsupportedTextProfile" xml:space="preserve">
+    <value>TextProfile no compatible '{0}'.</value>
+  </data>
+  <data name="IndentSizeOutOfRange" xml:space="preserve">
+    <value>IndentSize debe estar entre {0} y {1}.</value>
+  </data>
+  <data name="MaxInputBytesMustBePositive" xml:space="preserve">
+    <value>MaxInputBytes debe ser positivo.</value>
+  </data>
+  <data name="MaxDepthMustBePositive" xml:space="preserve">
+    <value>MaxDepth debe ser positivo.</value>
+  </data>
+  <data name="MaxNodesMustBePositive" xml:space="preserve">
+    <value>MaxNodes debe ser positivo.</value>
+  </data>
+  <data name="TimeoutMustBePositive" xml:space="preserve">
+    <value>Timeout debe ser positivo.</value>
+  </data>
+  <data name="MaxBytesMustBePositive" xml:space="preserve">
+    <value>maxBytes debe ser positivo.</value>
+  </data>
+  <data name="InputExceededMaxAllowedBytes" xml:space="preserve">
+    <value>La entrada superó el límite máximo permitido de {0} bytes.</value>
+  </data>
+  <data name="FormatIdentifierEmpty" xml:space="preserve">
+    <value>El identificador de formato no puede estar vacío.</value>
+  </data>
+  <data name="SourceFormatIdentifierEmpty" xml:space="preserve">
+    <value>El identificador de formato de origen está vacío.</value>
+  </data>
+  <data name="TargetFormatIdentifierEmpty" xml:space="preserve">
+    <value>El identificador de formato de destino está vacío.</value>
+  </data>
+  <data name="NoReaderRegisteredForSource" xml:space="preserve">
+    <value>No hay ningún lector registrado para el formato de origen '{0}'.</value>
+  </data>
+  <data name="NoWriterRegisteredForTarget" xml:space="preserve">
+    <value>No hay ningún escritor registrado para el formato de destino '{0}'.</value>
+  </data>
+  <data name="NoValidatorOrReaderRegistered" xml:space="preserve">
+    <value>No hay ningún validador o lector registrado para el formato '{0}'.</value>
+  </data>
+  <data name="UnableToDetermineInputFormat" xml:space="preserve">
+    <value>No se pudo determinar el formato de entrada a partir de la declaración, firma, tipo MIME, contenido o extensión.</value>
+  </data>
+  <data name="MediaTypeContentConflict" xml:space="preserve">
+    <value>El tipo MIME declarado '{0}' corresponde a '{1}', pero el contenido inspeccionado se parece a '{2}'.</value>
+  </data>
+  <data name="AmbiguousExtensionMatch" xml:space="preserve">
+    <value>La extensión de '{0}' coincidió con varios formatos registrados.</value>
+  </data>
+  <data name="DetectedFormatDiffersFromExtension" xml:space="preserve">
+    <value>El formato detectado '{0}' difiere de lo esperado según la extensión del archivo.</value>
+  </data>
+  <data name="DetectedFormatDiffersFromMediaType" xml:space="preserve">
+    <value>El formato detectado '{0}' difiere del tipo MIME declarado.</value>
+  </data>
+  <data name="InputStreamExceedsMaxBytes" xml:space="preserve">
+    <value>La longitud del flujo de entrada ({0} bytes) supera MaxInputBytes ({1}).</value>
+  </data>
+  <data name="InformationLossRejectedMessage" xml:space="preserve">
+    <value>La conversión de '{0}' a '{1}' fue rechazada porque LossPolicy es Fail y se detectaron {2} pérdida(s) de información.</value>
+  </data>
+  <data name="FormatDetectionTimedOut" xml:space="preserve">
+    <value>La detección del formato fue cancelada o superó el tiempo límite.</value>
+  </data>
+  <data name="DocumentReadTimedOut" xml:space="preserve">
+    <value>La lectura del documento fue cancelada o superó el tiempo límite.</value>
+  </data>
+  <data name="DocumentWriteTimedOut" xml:space="preserve">
+    <value>La escritura del documento fue cancelada o superó el tiempo límite.</value>
+  </data>
+  <data name="LossWarningMessage" xml:space="preserve">
+    <value>{0}: {1} (recuento: {2})</value>
+  </data>
+  <data name="DocumentDepthExceeded" xml:space="preserve">
+    <value>La profundidad del documento ({0}) supera el valor configurado MaxDepth ({1}).</value>
+  </data>
+  <data name="DocumentNodeCountExceeded" xml:space="preserve">
+    <value>El número de nodos del documento ({0}) supera el valor configurado MaxNodes ({1}).</value>
+  </data>
+  <data name="PlainTextDisplayName" xml:space="preserve">
+    <value>Texto plano</value>
+  </data>
+  <data name="PlainTextNotes" xml:space="preserve">
+    <value>Salida determinista de texto plano generada desde el modelo intermedio de documento.</value>
+  </data>
+  <data name="LossInlineEmphasisReason" xml:space="preserve">
+    <value>El énfasis y el resaltado fuerte se simplifican en texto plano.</value>
+  </data>
+  <data name="LossTablesReason" xml:space="preserve">
+    <value>El diseño de cuadrícula de la tabla se linealiza en filas de texto delimitadas.</value>
+  </data>
+  <data name="LossImagesReason" xml:space="preserve">
+    <value>El texto alternativo de la imagen se omitió según ConversionOptions.</value>
+  </data>
+  <data name="FootnotesHeading" xml:space="preserve">
+    <value>Notas al pie</value>
+  </data>
+  <data name="EndnotesHeading" xml:space="preserve">
+    <value>Notas finales</value>
+  </data>
+  <data name="DropBlockRequiresKind" xml:space="preserve">
+    <value>La regla 'drop-block' requiere el parámetro 'kind'.</value>
+  </data>
+  <data name="ReplaceTextRequiresFind" xml:space="preserve">
+    <value>La regla 'replace-text' requiere el parámetro 'find'.</value>
+  </data>
+  <data name="UnsupportedTransformationOperation" xml:space="preserve">
+    <value>Operación de transformación no compatible '{0}'.</value>
+  </data>
+  <data name="ProfileRootMustBeObject" xml:space="preserve">
+    <value>La raíz del perfil de transformación debe ser un objeto JSON.</value>
+  </data>
+  <data name="UnsupportedProfileSchemaVersion" xml:space="preserve">
+    <value>Versión de esquema de perfil de transformación '{0}' no compatible. Se esperaba '{1}'.</value>
+  </data>
+  <data name="InvalidProfileJson" xml:space="preserve">
+    <value>JSON de perfil de transformación no válido: {0}</value>
+  </data>
+  <data name="PropertyMustBeObject" xml:space="preserve">
+    <value>La propiedad '{0}' debe ser un objeto JSON.</value>
+  </data>
+  <data name="VariableMustBeString" xml:space="preserve">
+    <value>La variable '{0}' debe tener un valor de texto.</value>
+  </data>
+  <data name="PropertyRulesMustBeArray" xml:space="preserve">
+    <value>La propiedad 'rules' debe ser una matriz JSON.</value>
+  </data>
+  <data name="RuleCountExceedsLimit" xml:space="preserve">
+    <value>El número de reglas supera el límite máximo de {0}.</value>
+  </data>
+  <data name="RuleEntryMustBeObject" xml:space="preserve">
+    <value>Cada regla debe ser un objeto JSON.</value>
+  </data>
+  <data name="RuleRequiresOperation" xml:space="preserve">
+    <value>Cada regla requiere una cadena 'operation' no vacía.</value>
+  </data>
+  <data name="DropBlockRequiresParameterKind" xml:space="preserve">
+    <value>La operación 'drop-block' requiere el parámetro 'kind'.</value>
+  </data>
+  <data name="ReplaceTextRequiresParameterFind" xml:space="preserve">
+    <value>La operación 'replace-text' requiere el parámetro no vacío 'find'.</value>
+  </data>
+</root>

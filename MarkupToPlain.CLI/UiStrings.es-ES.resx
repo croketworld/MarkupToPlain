@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Help" xml:space="preserve"><value>MarkupToPlain &lt;comando|archivo|carpeta&gt; [opciones]
+
+Comandos:
+  convert [entradas...] --to &lt;fmt&gt;   Convierte archivos, carpetas o stdin (-) a otro formato
+  clean   [entradas...]              Extrae texto plano determinista (--profile readable|accessible|compact|verbatim)
+  inspect &lt;archivo|-&gt;                Muestra formato detectado, metadatos y métricas del documento
+  validate &lt;archivo|-&gt;               Valida sintaxis y límites de seguridad del documento
+  formats                            Lista los formatos registrados, su estado y capacidades
+  batch   &lt;manifiesto.json&gt;          Ejecuta conversiones declaradas en un manifiesto JSON versionado
+  auth google &lt;login|status|logout&gt;  Gestiona credenciales OAuth 2.0 PKCE de Google Workspace
+
+Opciones frecuentes:
+  --from &lt;fmt&gt;       --to &lt;fmt&gt;      --output &lt;ruta|carpeta|-&gt;
+  --profile &lt;nombre&gt; --loss-policy &lt;ignore|warn|fail&gt;  --encoding &lt;nombre&gt;
+  --lang &lt;es-ES|en-GB&gt; --include &lt;glob&gt; --exclude &lt;glob&gt; --format-options &lt;clave=valor&gt;
+  --overwrite        --dry-run       --json             --silent</value></data>
+  <data name="Menu" xml:space="preserve"><value>MARKUP TO PLAIN
+1. Añadir ruta de archivo/carpeta
+2. Importar lista TXT
+3. Salir</value></data>
+  <data name="OptionPrompt" xml:space="preserve"><value>Opción: </value></data>
+  <data name="PathPrompt" xml:space="preserve"><value>Ruta: </value></data>
+  <data name="SuccessPrefix" xml:space="preserve"><value>OK: </value></data>
+  <data name="SuccessSeparator" xml:space="preserve"><value> -&gt; </value></data>
+  <data name="ErrorSeparator" xml:space="preserve"><value>: </value></data>
+  <data name="UnknownCommandError" xml:space="preserve"><value>Comando o argumento no válido: </value></data>
+  <data name="InvalidLossPolicyError" xml:space="preserve"><value>Valor de --loss-policy no válido '{0}'. Se esperaba allow, warn o fail.</value></data>
+  <data name="UnsupportedEncodingError" xml:space="preserve"><value>Codificación no compatible '{0}'.</value></data>
+  <data name="UnsupportedLanguageError" xml:space="preserve"><value>Idioma no compatible '{0}'. Se esperaba es-ES o en-GB.</value></data>
+  <data name="MissingOptionValueError" xml:space="preserve"><value>Falta el valor para la opción '{0}'.</value></data>
+  <data name="NoMatchingInputsError" xml:space="preserve"><value>No se encontraron entradas coincidentes.</value></data>
+  <data name="OutputCollisionError" xml:space="preserve"><value>Colisión de salida en '{0}'. Pase --overwrite para reemplazar archivos existentes.</value></data>
+  <data name="InputNotFoundError" xml:space="preserve"><value>Entrada no encontrada: {0}</value></data>
+  <data name="DryRunLine" xml:space="preserve"><value>[DRY-RUN] {0} -&gt; {1}</value></data>
+  <data name="InspectRequiresInputError" xml:space="preserve"><value>inspect requiere al menos un archivo de entrada válido o '-' para stdin.</value></data>
+  <data name="InspectInputLine" xml:space="preserve"><value>Entrada: {0}</value></data>
+  <data name="InspectFormatLine" xml:space="preserve"><value>Formato: {0} ({1})</value></data>
+  <data name="InspectUnknownFormat" xml:space="preserve"><value>desconocido</value></data>
+  <data name="InspectTitleLine" xml:space="preserve"><value>Título: {0}</value></data>
+  <data name="InspectMetricsLine" xml:space="preserve"><value>Bloques: {0}, Nodos: {1}, Profundidad: {2}</value></data>
+  <data name="ValidateRequiresInputError" xml:space="preserve"><value>validate requiere al menos un archivo existente o '-' para stdin.</value></data>
+  <data name="ValidateStatusValid" xml:space="preserve"><value>VÁLIDO</value></data>
+  <data name="ValidateStatusInvalid" xml:space="preserve"><value>NO VÁLIDO</value></data>
+  <data name="BatchUsageError" xml:space="preserve"><value>Uso: MarkupToPlain batch &lt;manifiesto.json&gt; [--dry-run] [--json] [--silent] [--lang &lt;es-ES|en-GB&gt;]</value></data>
+  <data name="BatchConversionFailed" xml:space="preserve"><value>La conversión falló</value></data>
+  <data name="BatchOutputExistsError" xml:space="preserve"><value>El archivo de salida ya existe (habilite --overwrite).</value></data>
+  <data name="BatchManifestNotFound" xml:space="preserve"><value>No se encontró el manifiesto de lote: '{0}'.</value></data>
+  <data name="BatchInvalidManifestJson" xml:space="preserve"><value>JSON de manifiesto de lote no válido: {0}</value></data>
+  <data name="BatchNullManifest" xml:space="preserve"><value>El manifiesto de lote se deserializó a nulo.</value></data>
+  <data name="BatchUnsupportedVersion" xml:space="preserve"><value>Versión de manifiesto de lote '{0}' no compatible. Se esperaba '{1}'.</value></data>
+  <data name="BatchInvalidMaxConcurrency" xml:space="preserve"><value>MaxConcurrency ({0}) debe estar entre {1} y {2}.</value></data>
+  <data name="BatchEmptyItems" xml:space="preserve"><value>El manifiesto de lote debe contener al menos un elemento.</value></data>
+  <data name="BatchItemToRequired" xml:space="preserve"><value>Elemento {0}: se requiere el formato de destino 'to'.</value></data>
+  <data name="BatchItemInputRequired" xml:space="preserve"><value>Elemento {0}: se requiere 'input'.</value></data>
+  <data name="BatchItemInputNotFound" xml:space="preserve"><value>Elemento {0}: archivo de entrada no encontrado '{1}'.</value></data>
+  <data name="BatchItemOutputRequired" xml:space="preserve"><value>Elemento {0}: se requiere la ruta 'output'.</value></data>
+  <data name="BatchItemDuplicateOutput" xml:space="preserve"><value>Elemento {0}: ruta de salida de destino duplicada '{1}'.</value></data>
+  <data name="GoogleAuthUsageError" xml:space="preserve"><value>Uso: MarkupToPlain auth google &lt;login|status|logout&gt; [--client-id &lt;id&gt;] [--code &lt;código&gt; --verifier &lt;pkce&gt;]</value></data>
+  <data name="UnknownGoogleAuthActionError" xml:space="preserve"><value>Acción de autenticación de Google desconocida '{0}'. Se esperaba login, status o logout.</value></data>
+  <data name="GoogleStatusNotAuthenticated" xml:space="preserve"><value>Google Workspace: sin autenticar.</value></data>
+  <data name="GoogleStatusAuthenticated" xml:space="preserve"><value>Google Workspace: autenticado (expira UTC: {0}, ámbitos: {1}).</value></data>
+  <data name="GoogleCredentialsRevoked" xml:space="preserve"><value>Credenciales de Google Workspace revocadas y eliminadas.</value></data>
+  <data name="MissingGoogleClientIdError" xml:space="preserve"><value>Falta el ID de cliente OAuth. Pase --client-id o defina MARKUPTOPLAIN_GOOGLE_CLIENT_ID.</value></data>
+  <data name="GoogleAuthenticatedSuccess" xml:space="preserve"><value>Autenticado correctamente. El token expira UTC: {0}.</value></data>
+  <data name="GoogleOpenAuthUrlPrompt" xml:space="preserve"><value>Abra la URL de autorización en su navegador:
+{0}</value></data>
+  <data name="GoogleThenRunInstruction" xml:space="preserve"><value>Después ejecute: MarkupToPlain auth google login --client-id {0} --code &lt;CODE&gt; --verifier {1}</value></data>
+</root>

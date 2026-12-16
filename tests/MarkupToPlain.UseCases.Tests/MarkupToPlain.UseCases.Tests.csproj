@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\MarkupToPlain.CLI\MarkupToPlain.CLI.csproj" />
+    <ProjectReference Include="..\..\MarkupToPlain.Core\MarkupToPlain.Core.csproj" />
+    <ProjectReference Include="..\..\MarkupToPlain.Formats\MarkupToPlain.Formats.csproj" />
+    <ProjectReference Include="..\..\MarkupToPlain.GoogleWorkspace\MarkupToPlain.GoogleWorkspace.csproj" />
+  </ItemGroup>
+</Project>

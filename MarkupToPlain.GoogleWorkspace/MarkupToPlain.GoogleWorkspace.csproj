@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+    <PackageId>MarkupToPlain.GoogleWorkspace</PackageId>
+    <Title>MarkupToPlain.GoogleWorkspace</Title>
+    <Authors>CroketWorld</Authors>
+    <Company>CroketWorld</Company>
+    <Product>MarkupToPlain</Product>
+    <Description>Optional Google Workspace OAuth 2.0 and Drive export adapter for MarkupToPlain.</Description>
+    <Copyright>MIT</Copyright>
+    <PackageProjectUrl>https://github.com/croketworld/MarkupToPlain</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/croketworld/MarkupToPlain</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <NeutralLanguage>en-GB</NeutralLanguage>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MarkupToPlain.Core\MarkupToPlain.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="README.md">
+      <Pack>true</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
+</Project>

@@ -1,12 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net11.0</TargetFramework>
     <AssemblyName>MarkupToPlain</AssemblyName>
-    <AnalysisLevel>latest-all</AnalysisLevel>
-    <Nullable>enable</Nullable>
+    <NeutralLanguage>en-GB</NeutralLanguage>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../MarkupToPlain.Core/MarkupToPlain.Core.csproj" />
+    <InternalsVisibleTo Include="MarkupToPlain.CLI.Tests" />
+    <InternalsVisibleTo Include="MarkupToPlain.UseCases.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MarkupToPlain.Core\MarkupToPlain.Core.csproj" />
+    <ProjectReference Include="..\MarkupToPlain.Formats\MarkupToPlain.Formats.csproj" />
+    <ProjectReference Include="..\MarkupToPlain.GoogleWorkspace\MarkupToPlain.GoogleWorkspace.csproj" />
   </ItemGroup>
 </Project>

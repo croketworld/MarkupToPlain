@@ -31,7 +31,7 @@ The package references `MarkupToPlain.Core` automatically.
 ## Quick start
 
 ```csharp
-using MarkupToPlain.Core;
+using MarkupToPlain.Core.Conversion;
 using MarkupToPlain.Formats;
 
 var converter = FormatCatalog.CreateDefaultEngine();
@@ -62,7 +62,7 @@ Console.WriteLine(result.Content);
 Convert markup into readable plain text:
 
 ```csharp
-using MarkupToPlain.Core;
+using MarkupToPlain.Core.Conversion;
 using MarkupToPlain.Formats;
 
 var converter = FormatCatalog.CreateDefaultEngine();

@@ -77,21 +77,37 @@ public sealed partial class MarkupTextCleaner : ITextCleaner
     {
         if (element.ValueKind == JsonValueKind.Object)
         {
-            foreach (var property in element.EnumerateObject())
-            {
-                values.Add(property.Name);
-                Visit(property.Value, values);
-            }
+            VisitObject(element, values);
             return;
         }
+
         if (element.ValueKind == JsonValueKind.Array)
         {
-            foreach (var item in element.EnumerateArray())
-                Visit(item, values);
+            VisitArray(element, values);
             return;
         }
+
         if (element.ValueKind is JsonValueKind.String or JsonValueKind.Number or JsonValueKind.True or JsonValueKind.False)
+        {
             values.Add(element.ToString());
+        }
+    }
+
+    private static void VisitObject(JsonElement element, ICollection<string> values)
+    {
+        foreach (var property in element.EnumerateObject())
+        {
+            values.Add(property.Name);
+            Visit(property.Value, values);
+        }
+    }
+
+    private static void VisitArray(JsonElement element, ICollection<string> values)
+    {
+        foreach (var item in element.EnumerateArray())
+        {
+            Visit(item, values);
+        }
     }
 
     private static string CleanMarkdown(string input)

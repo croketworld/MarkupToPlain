@@ -1,0 +1,40 @@
+name: Build, Test, and Pack
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, windows-latest ]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 11
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+          dotnet-quality: preview
+
+      - name: Restore dependencies
+        run: dotnet restore
+
+      - name: Build solution
+        run: dotnet build --configuration Release --no-restore
+
+      - name: Run unit and integration tests
+        run: dotnet test --configuration Release --no-build --verbosity normal
+
+      - name: Pack NuGet libraries
+        run: |
+          dotnet pack MarkupToPlain.Core/MarkupToPlain.Core.csproj --configuration Release --no-build --output ./artifacts
+          dotnet pack MarkupToPlain.Formats/MarkupToPlain.Formats.csproj --configuration Release --no-build --output ./artifacts
+          dotnet pack MarkupToPlain.GoogleWorkspace/MarkupToPlain.GoogleWorkspace.csproj --configuration Release --no-build --output ./artifacts
