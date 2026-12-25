@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+    <PackageId>MarkupToPlain.Core</PackageId>
+    <Title>MarkupToPlain.Core</Title>
+    <Description>Core intermediate document model, format descriptors, diagnostics, plain-text writer and conversion engine for MarkupToPlain on .NET 11.</Description>
+    <PackageProjectUrl>https://github.com/croketworld/MarkupToPlain</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/croketworld/MarkupToPlain</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackAsTool>false</PackAsTool>
+    <NeutralLanguage>en-GB</NeutralLanguage>
+    <PackageIcon>MarkupToPlainLogo.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>markup;document-conversion;plain-text;intermediate-representation;dotnet;net11;csharp</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="MarkupToPlainLogo.png">
+      <Pack>true</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+    <None Include="..\README.md">
+      <Pack>true</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Text\PlainTextWriter.*.cs">
+      <DependentUpon>Text\PlainTextWriter.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+</Project>

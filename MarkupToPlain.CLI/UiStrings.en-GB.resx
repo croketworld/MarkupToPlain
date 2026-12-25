@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Help" xml:space="preserve"><value>MarkupToPlain &lt;command|file|directory&gt; [options]
+
+Commands:
+  convert [inputs...] --to &lt;fmt&gt;     Converts files, directories, or stdin (-) to another format
+  clean   [inputs...]                Extracts deterministic plain text (--profile readable|accessible|compact|verbatim)
+  inspect &lt;file|-&gt;                   Displays detected format, metadata, and document metrics
+  validate &lt;file|-&gt;                  Validates syntax and document safety limits
+  formats                            Lists registered formats, maturity status, and capabilities
+  batch   &lt;manifest.json&gt;            Executes conversions defined in a versioned JSON manifest
+
+Common options:
+  --from &lt;fmt&gt;       --to &lt;fmt&gt;      --output &lt;path|dir|-&gt;
+  --profile &lt;name&gt;   --loss-policy &lt;allow|warn|fail&gt;  --encoding &lt;name&gt;
+  --lang, --language &lt;es-ES|en-GB&gt; --include &lt;glob&gt; --exclude &lt;glob&gt; --format-options &lt;key=value&gt;
+  --overwrite        --dry-run       --json             --silent</value></data>
+  <data name="Menu" xml:space="preserve"><value>MARKUP TO PLAIN
+1. Add file/directory path
+2. Import TXT list
+3. Exit</value></data>
+  <data name="OptionPrompt" xml:space="preserve"><value>Option: </value></data>
+  <data name="PathPrompt" xml:space="preserve"><value>Path: </value></data>
+  <data name="SuccessPrefix" xml:space="preserve"><value>OK: </value></data>
+  <data name="SuccessSeparator" xml:space="preserve"><value> -&gt; </value></data>
+  <data name="ErrorSeparator" xml:space="preserve"><value>: </value></data>
+  <data name="UnknownCommandError" xml:space="preserve"><value>Invalid command or argument: </value></data>
+  <data name="InvalidLossPolicyError" xml:space="preserve"><value>Invalid --loss-policy '{0}'. Expected allow, warn, or fail.</value></data>
+  <data name="UnsupportedEncodingError" xml:space="preserve"><value>Unsupported encoding '{0}'.</value></data>
+  <data name="UnsupportedLanguageError" xml:space="preserve"><value>Unsupported language '{0}'. Expected es-ES or en-GB.</value></data>
+  <data name="InvalidFormatOptionError" xml:space="preserve"><value>Invalid --format-options '{0}'. Expected sheet=name, delimiter=character or output-delimiter=character (comma, semicolon, tab and pipe also work).</value></data>
+  <data name="MissingOptionValueError" xml:space="preserve"><value>Missing value for option '{0}'.</value></data>
+  <data name="NoMatchingInputsError" xml:space="preserve"><value>No matching inputs found.</value></data>
+  <data name="OutputCollisionError" xml:space="preserve"><value>Output collision at '{0}'. Pass --overwrite to replace existing files.</value></data>
+  <data name="InputNotFoundError" xml:space="preserve"><value>Input not found: {0}</value></data>
+  <data name="DryRunLine" xml:space="preserve"><value>[DRY-RUN] {0} -&gt; {1}</value></data>
+  <data name="InspectRequiresInputError" xml:space="preserve"><value>inspect requires at least one valid input file or '-' for stdin.</value></data>
+  <data name="InspectInputLine" xml:space="preserve"><value>Input: {0}</value></data>
+  <data name="InspectFormatLine" xml:space="preserve"><value>Format: {0} ({1})</value></data>
+  <data name="InspectUnknownFormat" xml:space="preserve"><value>unknown</value></data>
+  <data name="InspectTitleLine" xml:space="preserve"><value>Title: {0}</value></data>
+  <data name="InspectMetricsLine" xml:space="preserve"><value>Blocks: {0}, Nodes: {1}, Depth: {2}</value></data>
+  <data name="ValidateRequiresInputError" xml:space="preserve"><value>validate requires at least one existing file or '-' for stdin.</value></data>
+  <data name="ValidateStatusValid" xml:space="preserve"><value>VALID</value></data>
+  <data name="ValidateStatusInvalid" xml:space="preserve"><value>INVALID</value></data>
+  <data name="BatchUsageError" xml:space="preserve"><value>Usage: MarkupToPlain batch &lt;manifest.json&gt; [--dry-run] [--json] [--silent] [--lang &lt;es-ES|en-GB&gt;]</value></data>
+  <data name="BatchConversionFailed" xml:space="preserve"><value>Conversion failed</value></data>
+  <data name="BatchOutputExistsError" xml:space="preserve"><value>Output file already exists (enable overwrite).</value></data>
+  <data name="BatchManifestNotFound" xml:space="preserve"><value>Batch manifest not found: '{0}'.</value></data>
+  <data name="BatchInvalidManifestJson" xml:space="preserve"><value>Invalid batch manifest JSON: {0}</value></data>
+  <data name="BatchNullManifest" xml:space="preserve"><value>Batch manifest deserialized to null.</value></data>
+  <data name="BatchUnsupportedVersion" xml:space="preserve"><value>Unsupported batch manifest version '{0}'. Expected '{1}'.</value></data>
+  <data name="BatchInvalidMaxConcurrency" xml:space="preserve"><value>MaxConcurrency ({0}) must be between {1} and {2}.</value></data>
+  <data name="BatchEmptyItems" xml:space="preserve"><value>Batch manifest must contain at least one item.</value></data>
+  <data name="BatchItemToRequired" xml:space="preserve"><value>Item {0}: 'to' target format is required.</value></data>
+  <data name="BatchItemInputRequired" xml:space="preserve"><value>Item {0}: 'input' is required.</value></data>
+  <data name="BatchItemInputNotFound" xml:space="preserve"><value>Item {0}: input file not found '{1}'.</value></data>
+  <data name="BatchItemOutputRequired" xml:space="preserve"><value>Item {0}: 'output' path is required.</value></data>
+  <data name="BatchItemDuplicateOutput" xml:space="preserve"><value>Item {0}: duplicate target output path '{1}'.</value></data>
+</root>

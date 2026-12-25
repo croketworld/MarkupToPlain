@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>MarkupToPlain</AssemblyName>
+    <NeutralLanguage>en-GB</NeutralLanguage>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="MarkupToPlain.CLI.Tests" />
+    <InternalsVisibleTo Include="MarkupToPlain.UseCases.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MarkupToPlain.Core\MarkupToPlain.Core.csproj" />
+    <ProjectReference Include="..\MarkupToPlain.Formats\MarkupToPlain.Formats.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\LICENSE.txt" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\THIRD-PARTY-NOTICES.txt" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="MarkupToPlain.CLI/MarkupToPlain.CLI.csproj" />
+  <Project Path="MarkupToPlain.Core/MarkupToPlain.Core.csproj" />
+  <Project Path="MarkupToPlain.Formats/MarkupToPlain.Formats.csproj" />
+  <Project Path="tests/MarkupToPlain.Core.Tests/MarkupToPlain.Core.Tests.csproj" />
+  <Project Path="tests/MarkupToPlain.Formats.Tests/MarkupToPlain.Formats.Tests.csproj" />
+  <Project Path="tests/MarkupToPlain.CLI.Tests/MarkupToPlain.CLI.Tests.csproj" />
+  <Project Path="tests/MarkupToPlain.UseCases.Tests/MarkupToPlain.UseCases.Tests.csproj" />
+</Solution>
