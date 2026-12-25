@@ -14,6 +14,8 @@ Sirve para limpiar documentos antes de buscarlos, indexarlos o leerlos con un le
 
 ![Consola con un documento Markdown limpiado, convertido a HTML e inspeccionado](docs/images/consola-es.png)
 
+**Manual de usuario en PDF:** [español](docs/MarkupToPlain-manual-es.pdf) · [inglés](docs/MarkupToPlain-manual-en.pdf)
+
 [Ejemplo](#es-ejemplo) · [Funciones](#es-funciones) · [Formatos](#es-formatos) · [Instalación](#es-instalacion) · [Uso](#es-uso) · [Biblioteca](#es-biblioteca) · [Pruebas](#es-pruebas) · [Estado](#es-estado) · [Licencia](#es-licencia)
 
 <a id="es-ejemplo"></a>
@@ -191,6 +193,8 @@ MarkupToPlain extracts text from documents and converts them from one format to 
 Use it to clean up documents before searching, indexing or reading them with a screen reader, and to convert whole folders without opening the files one by one.
 
 ![Console with a Markdown document cleaned, converted to HTML and inspected](docs/images/console-en.png)
+
+**User manual in PDF:** [English](docs/MarkupToPlain-manual-en.pdf) · [Spanish](docs/MarkupToPlain-manual-es.pdf)
 
 [Example](#en-example) · [Features](#en-features) · [Formats](#en-formats) · [Installation](#en-installation) · [Usage](#en-usage) · [Library](#en-library) · [Testing](#en-testing) · [Status](#en-status) · [Licence](#en-licence)
 

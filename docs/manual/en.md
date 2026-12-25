@@ -50,12 +50,29 @@ Add `--profile` and one of these names:
 
 # Convert to another format
 
-| I want… | I type… |
-| --- | --- |
-| To turn a document into HTML | `MarkupToPlain convert report.md --to html --output report.html` |
-| To change the separator of a CSV | `MarkupToPlain convert data.csv --to csv --format-options "output-delimiter=tab" --output -` |
-| To convert only one sheet of a workbook | `MarkupToPlain convert book.xlsx --to csv --format-options "sheet=Summary" --output sheet.csv` |
-| To know which formats there are | `MarkupToPlain formats` |
+Turn a document into HTML:
+
+```text
+MarkupToPlain convert report.md --to html --output report.html
+```
+
+Change the separator of a CSV:
+
+```text
+MarkupToPlain convert data.csv --to csv --format-options "output-delimiter=tab" --output -
+```
+
+Convert only one sheet of a workbook:
+
+```text
+MarkupToPlain convert book.xlsx --to csv --format-options "sheet=Summary" --output sheet.csv
+```
+
+See which formats there are:
+
+```text
+MarkupToPlain formats
+```
 
 In the list of formats, `Read` means that it reads it, `Write` that it writes it and `Partial` that it only supports a part.
 
