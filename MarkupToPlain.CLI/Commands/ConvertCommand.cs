@@ -17,7 +17,6 @@ internal static class ConvertCommand
     private const string DefaultTargetFormatName = "TXT";
     private const string ExtensionSeparator = ".";
     private const string StandardOutputPlaceholder = "<stdout>";
-    private const int FileStreamBufferSize = 8192;
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -37,7 +36,7 @@ internal static class ConvertCommand
             ? DefaultTargetFormatName
             : cli.ToFormat ?? DefaultTargetFormatName;
 
-        var targetFormatId = new FormatIdentifier(targetFormatName);
+        var targetFormatId = context.Engine.Registry.ResolveTarget(targetFormatName);
         var targetDescriptor = context.Engine.Registry.GetDescriptor(targetFormatId);
         var targetExtension = targetDescriptor is not null && targetDescriptor.Extensions.Count > 0
             ? targetDescriptor.Extensions[0]
@@ -183,6 +182,7 @@ internal static class ConvertCommand
         if (!cli.Silent && !cli.Json)
         {
             await WriteDiagnosticsAsync(item, result, DiagnosticSeverity.Warning, context).ConfigureAwait(false);
+            await WriteOmittedContentAsync(item, cli, result, context).ConfigureAwait(false);
         }
 
         if (cli.DryRun)
@@ -249,6 +249,19 @@ internal static class ConvertCommand
         }
     }
 
+    private static async Task WriteOmittedContentAsync(ResolvedInput item, CliOptions cli, ConversionResult result, CliContext context)
+    {
+        if (cli.LossPolicy == LossPolicy.Allow)
+        {
+            return;
+        }
+
+        foreach (var line in OmittedContent.Describe(result.LossReport))
+        {
+            await context.Error.WriteLineAsync(string.Concat(item.SourceIdentifier, UiText.ErrorSeparator, line)).ConfigureAwait(false);
+        }
+    }
+
     private static object BuildJsonReport(ResolvedInput item, string? targetPath, bool dryRun, ConversionResult result) =>
         new
         {
@@ -279,10 +292,7 @@ internal static class ConvertCommand
             return await context.Engine.ConvertAsync(memInput, targetFormatId, options, cancellationToken: cancellationToken).ConfigureAwait(false);
         }
 
-        using var fileStream = new FileStream(input.FilePath!, FileMode.Open, FileAccess.Read, FileShare.Read, FileStreamBufferSize, useAsync: true);
-        using var fileInput = new FormatInput(fileStream, input.FilePath, declaredFormat: declared, leaveOpen: true);
-        var result = await context.Engine.ConvertAsync(fileInput, targetFormatId, options, cancellationToken: cancellationToken).ConfigureAwait(false);
-        return UnreadablePdf.Reject(result, options.LossPolicy);
+        return await FileConversion.RunAsync(context.Engine, input.FilePath!, declared, targetFormatId, options, cancellationToken).ConfigureAwait(false);
     }
 
     private static async Task WriteToStandardOutputAsync(

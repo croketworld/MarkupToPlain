@@ -330,6 +330,15 @@ public sealed class DocumentConversionEngine
                 ex.Message));
             return null;
         }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            // A damaged file makes the libraries that read it fail in many ways, and none may stop the other documents.
+            diagnostics.Add(new Diagnostic(
+                DiagnosticCodes.InvalidSyntax,
+                DiagnosticSeverity.Error,
+                CoreStrings.Format(CoreStrings.DocumentDamaged, ex.Message)));
+            return null;
+        }
     }
 
     private static async Task<FormatWriteResult?> TryWriteAsync(

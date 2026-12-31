@@ -32,6 +32,7 @@ internal static class CoreStrings
     internal static string InputStreamExceedsMaxBytes => GetString();
     internal static string InformationLossRejectedMessage => GetString();
     internal static string FormatDetectionTimedOut => GetString();
+    internal static string DocumentDamaged => GetString();
     internal static string DocumentReadTimedOut => GetString();
     internal static string DocumentWriteTimedOut => GetString();
     internal static string LossWarningMessage => GetString();

@@ -26,6 +26,11 @@ internal static class CommandDispatcher
         {
             return await RunCoreAsync(args, context, cancellationToken).ConfigureAwait(false);
         }
+        catch (Exception ex) when (ex is not OperationCanceledException and not OutOfMemoryException)
+        {
+            await context.Error.WriteLineAsync(UiText.Format(UiText.UnexpectedError, ex.Message).AsMemory(), CancellationToken.None).ConfigureAwait(false);
+            return CliExitCodes.RuntimeError;
+        }
         finally
         {
             CultureInfo.CurrentUICulture = previousUiCulture;

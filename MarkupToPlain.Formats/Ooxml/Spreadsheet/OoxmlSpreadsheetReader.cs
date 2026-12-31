@@ -60,6 +60,7 @@ public sealed class OoxmlSpreadsheetReader : IFormatReader
         var blocks = new List<BlockNode>();
         var sheets = new List<KeyValuePair<string, StructuredValue>>();
         var formulas = 0;
+        var formulasWithoutValue = 0;
         foreach (var sheet in SelectSheets(root, options, package.Losses))
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -75,6 +76,7 @@ public sealed class OoxmlSpreadsheetReader : IFormatReader
             var parser = new WorksheetParser(sharedStrings, formats, await package.ReadRelationshipsAsync(part!).ConfigureAwait(false));
             parser.Read(worksheet);
             formulas += parser.Formulas;
+            formulasWithoutValue += parser.FormulasWithoutValue;
             blocks.Add(new SectionNode([new TableNode(parser.Rows)], name));
             sheets.Add(new KeyValuePair<string, StructuredValue>(name, StructuredValue.FromArray(parser.Values)));
         }
@@ -82,6 +84,11 @@ public sealed class OoxmlSpreadsheetReader : IFormatReader
         if (formulas > 0)
         {
             package.Losses.Add(new LossItem("Formulas", "Spreadsheet formulas are preserved as expressions and never recalculated.", formulas));
+        }
+
+        if (formulasWithoutValue > 0)
+        {
+            package.Losses.Add(new LossItem("FormulasWithoutValue", "Formulas whose result is not saved in the file are left blank.", formulasWithoutValue));
         }
 
         var metadata = await package.ReadMetadataAsync(XlsxDescriptor.Id).ConfigureAwait(false);
