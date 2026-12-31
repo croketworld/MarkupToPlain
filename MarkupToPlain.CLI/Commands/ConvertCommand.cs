@@ -281,7 +281,8 @@ internal static class ConvertCommand
 
         using var fileStream = new FileStream(input.FilePath!, FileMode.Open, FileAccess.Read, FileShare.Read, FileStreamBufferSize, useAsync: true);
         using var fileInput = new FormatInput(fileStream, input.FilePath, declaredFormat: declared, leaveOpen: true);
-        return await context.Engine.ConvertAsync(fileInput, targetFormatId, options, cancellationToken: cancellationToken).ConfigureAwait(false);
+        var result = await context.Engine.ConvertAsync(fileInput, targetFormatId, options, cancellationToken: cancellationToken).ConfigureAwait(false);
+        return UnreadablePdf.Reject(result, options.LossPolicy);
     }
 
     private static async Task WriteToStandardOutputAsync(

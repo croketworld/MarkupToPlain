@@ -160,6 +160,7 @@ internal static class BatchCommand
         var convResult = await context.Engine
             .ConvertAsync(formatInput, new FormatIdentifier(item.To), options, cancellationToken: cancellationToken)
             .ConfigureAwait(false);
+        convResult = UnreadablePdf.Reject(convResult, options.LossPolicy);
 
         var errorMsg = await PersistOrExtractErrorAsync(outputPath, convResult, cli.DryRun, cancellationToken).ConfigureAwait(false);
         var finalStatus = errorMsg is null ? convResult.Status : ConversionStatus.Failed;

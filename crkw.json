@@ -1,0 +1,32 @@
+{
+  "code": "markuptoplain",
+  "name": "MarkupToPlain",
+  "kind": "Tool",
+  "pricing": "FreeOpenSource",
+  "repository": "croketworld/MarkupToPlain",
+  "logo": "MarkupToPlain.Core/MarkupToPlainLogo.png",
+  "guide": {
+    "es-ES": "docs/manual/es.md",
+    "en-GB": "docs/manual/en.md"
+  },
+  "texts": {
+    "es-ES": {
+      "tagline": "Extrae texto de documentos y los convierte de un formato a otro.",
+      "description": "Lee y convierte Markdown, HTML, JSON, CSV, Word, EPUB, OpenDocument y muchos más. Sirve para limpiar documentos antes de buscarlos o leerlos con un lector de pantalla, y para convertir carpetas enteras. Incluye un programa de consola y una biblioteca para .NET 11."
+    },
+    "en-GB": {
+      "tagline": "Extracts text from documents and converts them from one format to another.",
+      "description": "It reads and converts Markdown, HTML, JSON, CSV, Word, EPUB, OpenDocument and many more. Use it to clean up documents before searching them or reading them with a screen reader, and to convert whole folders. It includes a console program and a library for .NET 11."
+    }
+  },
+  "strings": {
+    "es-ES": [
+      "MarkupToPlain.CLI/UiStrings.es-ES.resx",
+      "MarkupToPlain.Core/Resources/CoreStrings.es-ES.resx"
+    ],
+    "en-GB": [
+      "MarkupToPlain.CLI/UiStrings.en-GB.resx",
+      "MarkupToPlain.Core/Resources/CoreStrings.en-GB.resx"
+    ]
+  }
+}

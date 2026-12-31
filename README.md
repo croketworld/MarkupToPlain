@@ -14,6 +14,8 @@ Sirve para limpiar documentos antes de buscarlos, indexarlos o leerlos con un le
 
 ![Consola con un documento Markdown limpiado, convertido a HTML e inspeccionado](docs/images/consola-es.png)
 
+**Manual de usuario en PDF:** [español](docs/MarkupToPlain-manual-es.pdf) · [inglés](docs/MarkupToPlain-manual-en.pdf)
+
 [Ejemplo](#es-ejemplo) · [Funciones](#es-funciones) · [Formatos](#es-formatos) · [Instalación](#es-instalacion) · [Uso](#es-uso) · [Biblioteca](#es-biblioteca) · [Pruebas](#es-pruebas) · [Estado](#es-estado) · [Licencia](#es-licencia)
 
 <a id="es-ejemplo"></a>
@@ -168,7 +170,7 @@ dotnet test --configuration Release
 Versión 0.0.1. Las pruebas automáticas pasan en Windows y en Ubuntu.
 
 - La lectura de PDF y de documentos de Office saca texto: no conserva el diseño ni las imágenes.
-- De un PDF escaneado no se obtiene texto, porque no hay reconocimiento de caracteres.
+- De un PDF escaneado no se obtiene texto, porque no hay reconocimiento de caracteres. La consola lo avisa, termina con 1 y no crea ningún archivo.
 - Las macros y los scripts de los documentos nunca se ejecutan ni se copian.
 - CSV y TSV solo guardan la primera tabla del documento.
 
@@ -191,6 +193,8 @@ MarkupToPlain extracts text from documents and converts them from one format to 
 Use it to clean up documents before searching, indexing or reading them with a screen reader, and to convert whole folders without opening the files one by one.
 
 ![Console with a Markdown document cleaned, converted to HTML and inspected](docs/images/console-en.png)
+
+**User manual in PDF:** [English](docs/MarkupToPlain-manual-en.pdf) · [Spanish](docs/MarkupToPlain-manual-es.pdf)
 
 [Example](#en-example) · [Features](#en-features) · [Formats](#en-formats) · [Installation](#en-installation) · [Usage](#en-usage) · [Library](#en-library) · [Testing](#en-testing) · [Status](#en-status) · [Licence](#en-licence)
 
@@ -346,7 +350,7 @@ dotnet test --configuration Release
 Version 0.0.1. The automated tests pass on Windows and Ubuntu.
 
 - Reading PDF and Office documents extracts text: it does not keep the layout or the images.
-- No text comes out of a scanned PDF, because there is no character recognition.
+- No text comes out of a scanned PDF, because there is no character recognition. The console program says so, exits with 1 and creates no file.
 - Macros and scripts inside documents are never run or copied.
 - CSV and TSV only keep the first table of the document.
 

@@ -39,7 +39,7 @@ public sealed class DelimitedTextWriter : IFormatWriter
         ArgumentNullException.ThrowIfNull(document);
         ArgumentNullException.ThrowIfNull(options);
         var tables = CountTables(document.Blocks);
-        return document.StructuredData is null && (tables > 1 || (tables == 1 && document.Blocks.Any(static b => b is not (TableNode or SectionNode))))
+        return (document.StructuredData is null || IsWorkbook(document)) && (tables > 1 || (tables == 1 && document.Blocks.Any(static b => b is not (TableNode or SectionNode))))
             ? new LossReport([new LossItem("OutsideFirstTable", "This format only keeps the first table of the document.", Math.Max(1, tables - 1))])
             : LossReport.Empty;
     }
@@ -74,7 +74,7 @@ public sealed class DelimitedTextWriter : IFormatWriter
     private static IEnumerable<IReadOnlyList<string>> GetRows(Document document, ConversionOptions options)
     {
         var data = document.StructuredData;
-        if (data is null || document.Blocks is [TableNode])
+        if (data is null || document.Blocks is [TableNode] || IsWorkbook(document))
         {
             var plain = PlainTextWriterOptions.FromConversionOptions(options);
             if (FindFirstTable(document.Blocks) is { } table)
@@ -108,6 +108,10 @@ public sealed class DelimitedTextWriter : IFormatWriter
         value.Kind is StructuredValueKind.Mapping or StructuredValueKind.Array
             ? string.Join("; ", StructuredData.Flatten(string.Empty, value).Select(static e => e.Value.RawScalar))
             : value.RawScalar ?? string.Empty;
+
+    /// <summary>A workbook has a section for each sheet, with its table inside.</summary>
+    private static bool IsWorkbook(Document document) =>
+        document.Blocks.Count > 0 && document.Blocks.All(static b => b is SectionNode { Children: [TableNode] });
 
     private static int CountTables(IReadOnlyList<BlockNode> blocks) =>
         blocks.Sum(static b => b is TableNode ? 1 : b is SectionNode section ? CountTables(section.Children) : 0);
