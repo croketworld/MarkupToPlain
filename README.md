@@ -170,7 +170,7 @@ dotnet test --configuration Release
 Versión 0.0.1. Las pruebas automáticas pasan en Windows y en Ubuntu.
 
 - La lectura de PDF y de documentos de Office saca texto: no conserva el diseño ni las imágenes.
-- De un PDF escaneado no se obtiene texto, porque no hay reconocimiento de caracteres.
+- De un PDF escaneado no se obtiene texto, porque no hay reconocimiento de caracteres. La consola lo avisa, termina con 1 y no crea ningún archivo.
 - Las macros y los scripts de los documentos nunca se ejecutan ni se copian.
 - CSV y TSV solo guardan la primera tabla del documento.
 
@@ -350,7 +350,7 @@ dotnet test --configuration Release
 Version 0.0.1. The automated tests pass on Windows and Ubuntu.
 
 - Reading PDF and Office documents extracts text: it does not keep the layout or the images.
-- No text comes out of a scanned PDF, because there is no character recognition.
+- No text comes out of a scanned PDF, because there is no character recognition. The console program says so, exits with 1 and creates no file.
 - Macros and scripts inside documents are never run or copied.
 - CSV and TSV only keep the first table of the document.
 

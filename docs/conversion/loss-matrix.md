@@ -12,7 +12,7 @@ MarkupToPlain uses `LossReport` and `LossPolicy` (`Fail`, `Warn`, `Allow`) so se
 | ODP / PPTX with speaker notes | `SpeakerNotes` | Omitted unless `ConversionOptions.IncludeHiddenContent = true` |
 | ODF / OOXML with VBA/Basic macros | `Macros` (`MTP0013`) | Macro entries ignored cleanly |
 | ODG drawing | `VectorGeometry` | Shape text extracted; coordinates and vector paths omitted |
-| Scanned / image-only PDF | `ScannedOrNonSelectablePdf` | Reported via `LossReport` + warning diagnostic; OCR remains external |
+| Scanned / image-only PDF | `ScannedOrNonSelectablePdf` | Reported via `LossReport` + warning diagnostic; OCR remains external. The console program fails with exit code 1 and writes nothing when no page has text, unless the policy is `allow` |
 | MDX with ESM imports/exports | `MdxExpressions` (`MTP0013`) | `import`/`export` lines stripped; JS/JSX never executed |
 | XML -> documents or other data formats | `XmlNamespaces`, `MixedContent`, `XmlAttributes` | Text kept; prefixes, the order of text and elements, and the difference between attribute and element are lost |
 | Document with several tables -> `csv` / `tsv` | `OutsideFirstTable` | Only the first table is written |

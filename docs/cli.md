@@ -30,7 +30,7 @@ Executable name: `MarkupToPlain`
 ## Exit Codes
 
 - `0`: Operation completed successfully
-- `1`: I/O or unexpected runtime failure
+- `1`: I/O or unexpected runtime failure, or a PDF without any selectable text (nothing is written, unless `--loss-policy allow`)
 - `2`: Validation failure, unsafe content rejected, or loss policy `Fail` triggered
 - `64`: Invalid CLI arguments or usage error
 
