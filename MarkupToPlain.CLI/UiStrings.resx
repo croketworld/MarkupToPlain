@@ -61,4 +61,12 @@ Common options:
   <data name="BatchItemInputNotFound" xml:space="preserve"><value>Item {0}: input file not found '{1}'.</value></data>
   <data name="BatchItemOutputRequired" xml:space="preserve"><value>Item {0}: 'output' path is required.</value></data>
   <data name="BatchItemDuplicateOutput" xml:space="preserve"><value>Item {0}: duplicate target output path '{1}'.</value></data>
+  <data name="UnexpectedError" xml:space="preserve"><value>The operation could not be completed: {0}</value></data>
+  <data name="OmittedOutsideFirstTable" xml:space="preserve"><value>Warning: only the first table is in the result.</value></data>
+  <data name="OmittedTextOutsideTables" xml:space="preserve"><value>Warning: the text outside the tables is not in the result.</value></data>
+  <data name="OmittedHiddenSheets" xml:space="preserve"><value>Warning: hidden sheets that are not in the result: {0}.</value></data>
+  <data name="OmittedHiddenSlides" xml:space="preserve"><value>Warning: hidden slides that are not in the result: {0}.</value></data>
+  <data name="OmittedHiddenText" xml:space="preserve"><value>Warning: the hidden text is not in the result.</value></data>
+  <data name="OmittedSpeakerNotes" xml:space="preserve"><value>Warning: slides whose speaker notes are not in the result: {0}.</value></data>
+  <data name="OmittedFormulas" xml:space="preserve"><value>Warning: formulas without a saved value, left blank: {0}. Open the file with a spreadsheet program and save it.</value></data>
 </root>

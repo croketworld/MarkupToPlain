@@ -81,6 +81,9 @@
   <data name="FormatDetectionTimedOut" xml:space="preserve">
     <value>Format detection was cancelled or timed out.</value>
   </data>
+  <data name="DocumentDamaged" xml:space="preserve">
+    <value>The document cannot be read; it may be damaged: {0}</value>
+  </data>
   <data name="DocumentReadTimedOut" xml:space="preserve">
     <value>Document read was cancelled or timed out.</value>
   </data>

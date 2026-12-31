@@ -76,7 +76,7 @@ MarkupToPlain formats
 
 En la lista de formatos, `Read` significa que lo lee, `Write` que lo escribe y `Partial` que admite solo una parte.
 
-Algunos formatos no pueden guardar todo. Un CSV, por ejemplo, solo guarda la primera tabla. Con `--loss-policy fail`, el programa no convierte si se va a perder algo.
+Algunos formatos no pueden guardar todo. Un CSV, por ejemplo, solo guarda la primera tabla. Con `--loss-policy fail`, el programa no convierte si se va a perder algo. Sin esa opción, avisa de lo que se queda fuera.
 
 # Revisar un documento
 

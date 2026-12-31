@@ -9,6 +9,7 @@ MarkupToPlain uses `LossReport` and `LossPolicy` (`Fail`, `Warn`, `Allow`) so se
 | Rich markup -> `txt` | `InlineEmphasis`, `Tables`, `Images` | Emphasis/strong markers stripped; tables linearized; image alt texts optionally omitted |
 | HTML / EPUB with `<script>` | `Scripts` (`MTP0013`) | Script tags stripped; never executed |
 | ODS / XLSX with formulas | `Formulas` | Formula expressions preserved in attributes (`formula`); never recalculated |
+| XLSX with formulas whose value is not saved | `FormulasWithoutValue` | The cell is left blank |
 | ODP / PPTX with speaker notes | `SpeakerNotes` | Omitted unless `ConversionOptions.IncludeHiddenContent = true` |
 | ODF / OOXML with VBA/Basic macros | `Macros` (`MTP0013`) | Macro entries ignored cleanly |
 | ODG drawing | `VectorGeometry` | Shape text extracted; coordinates and vector paths omitted |

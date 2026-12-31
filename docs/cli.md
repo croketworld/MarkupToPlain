@@ -15,7 +15,7 @@ Executable name: `MarkupToPlain`
 
 ## Options
 
-- `--from <format>` / `--to <format>`: Explicit source/target format identifiers
+- `--from <format>` / `--to <format>`: Explicit source/target format identifiers. The target can also be an extension, such as `md`
 - `--output <file|dir|->` (`-o`): Target file, directory, or `-` for stdout
 - `--profile <readable|accessible|compact|verbatim>`: Plain-text output profile
 - `--loss-policy <allow|warn|fail>`: Information-loss policy

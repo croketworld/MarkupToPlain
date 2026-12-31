@@ -76,6 +76,17 @@ public sealed class FormatRegistry
             .ToArray();
     }
 
+    /// <summary>Gets the format to write from its name or from one of its extensions, such as <c>md</c>.</summary>
+    /// <param name="nameOrExtension">The name or the extension, with or without its dot.</param>
+    /// <returns>The format; an unknown name is returned as it is.</returns>
+    public FormatIdentifier ResolveTarget(string nameOrExtension)
+    {
+        var format = new FormatIdentifier(nameOrExtension);
+        return GetDescriptor(format) is null && FindByExtension(nameOrExtension).FirstOrDefault(d => GetWriter(d.Id) is not null) is { } descriptor
+            ? descriptor.Id
+            : format;
+    }
+
     /// <summary>Finds descriptors matching a MIME media type.</summary>
     public IReadOnlyList<FormatDescriptor> FindByMediaType(string? mediaType)
     {

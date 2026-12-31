@@ -16,7 +16,6 @@ namespace MarkupToPlain.CLI.Commands;
 internal static class BatchCommand
 {
     private const int ExpectedManifestInputs = 1;
-    private const int FileStreamBufferSize = 8192;
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -154,13 +153,9 @@ internal static class BatchCommand
         };
 
         FormatIdentifier? fromId = string.IsNullOrWhiteSpace(item.From) ? null : new FormatIdentifier(item.From);
-        using var stream = new FileStream(inputPath, FileMode.Open, FileAccess.Read, FileShare.Read, FileStreamBufferSize, useAsync: true);
-        using var formatInput = new FormatInput(stream, inputPath, declaredFormat: fromId, leaveOpen: true);
-
-        var convResult = await context.Engine
-            .ConvertAsync(formatInput, new FormatIdentifier(item.To), options, cancellationToken: cancellationToken)
+        var convResult = await FileConversion
+            .RunAsync(context.Engine, inputPath, fromId, context.Engine.Registry.ResolveTarget(item.To), options, cancellationToken)
             .ConfigureAwait(false);
-        convResult = UnreadablePdf.Reject(convResult, options.LossPolicy);
 
         var errorMsg = await PersistOrExtractErrorAsync(outputPath, convResult, cli.DryRun, cancellationToken).ConfigureAwait(false);
         var finalStatus = errorMsg is null ? convResult.Status : ConversionStatus.Failed;
