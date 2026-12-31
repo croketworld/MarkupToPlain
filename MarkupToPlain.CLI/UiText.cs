@@ -35,6 +35,14 @@ internal static class UiText
     internal static string ValidateRequiresInputError => GetString();
     internal static string ValidateStatusValid => GetString();
     internal static string ValidateStatusInvalid => GetString();
+    internal static string UnexpectedError => GetString();
+    internal static string OmittedOutsideFirstTable => GetString();
+    internal static string OmittedTextOutsideTables => GetString();
+    internal static string OmittedHiddenSheets => GetString();
+    internal static string OmittedHiddenSlides => GetString();
+    internal static string OmittedHiddenText => GetString();
+    internal static string OmittedSpeakerNotes => GetString();
+    internal static string OmittedFormulas => GetString();
     internal static string BatchUsageError => GetString();
     internal static string BatchConversionFailed => GetString();
     internal static string BatchOutputExistsError => GetString();

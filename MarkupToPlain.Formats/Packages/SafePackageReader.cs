@@ -132,7 +132,10 @@ public sealed class SafePackageReader : IDisposable
         var memory = new MemoryStream(bytes, writable: false);
         try
         {
-            return new ZipArchive(memory, ZipArchiveMode.Read, leaveOpen: false);
+            var archive = new ZipArchive(memory, ZipArchiveMode.Read, leaveOpen: false);
+            // The list of files is read the first time that it is used, and that is where a damaged one fails.
+            _ = archive.Entries.Count;
+            return archive;
         }
         catch (InvalidDataException ex)
         {

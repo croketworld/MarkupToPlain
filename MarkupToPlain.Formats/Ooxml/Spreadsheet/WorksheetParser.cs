@@ -29,6 +29,8 @@ internal sealed class WorksheetParser(
 
     public int Formulas { get; private set; }
 
+    public int FormulasWithoutValue { get; private set; }
+
     /// <summary>Joins the text of a string, without the phonetic guides that some languages add to it.</summary>
     public static string ReadText(XElement element) =>
         string.Concat(element.Descendants()
@@ -83,6 +85,8 @@ internal sealed class WorksheetParser(
         var formula = Child(cell, "f")?.Value;
         var hasFormula = Child(cell, "f") is not null;
         Formulas += hasFormula ? 1 : 0;
+        // Programs that only write the file do not calculate it. An empty text is a value.
+        FormulasWithoutValue += hasFormula && string.IsNullOrEmpty(Child(cell, "v")?.Value) && cell.Attribute("t")?.Value != "str" ? 1 : 0;
         var (display, value) = Resolve(cell);
         values.Add(value);
         if (string.IsNullOrEmpty(display))

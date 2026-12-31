@@ -61,4 +61,12 @@ Opciones frecuentes:
   <data name="BatchItemInputNotFound" xml:space="preserve"><value>Elemento {0}: archivo de entrada no encontrado '{1}'.</value></data>
   <data name="BatchItemOutputRequired" xml:space="preserve"><value>Elemento {0}: se requiere la ruta 'output'.</value></data>
   <data name="BatchItemDuplicateOutput" xml:space="preserve"><value>Elemento {0}: destino duplicado '{1}'.</value></data>
+  <data name="UnexpectedError" xml:space="preserve"><value>No se ha podido completar la operación: {0}</value></data>
+  <data name="OmittedOutsideFirstTable" xml:space="preserve"><value>Aviso: en el resultado solo está la primera tabla.</value></data>
+  <data name="OmittedTextOutsideTables" xml:space="preserve"><value>Aviso: el texto de fuera de las tablas no está en el resultado.</value></data>
+  <data name="OmittedHiddenSheets" xml:space="preserve"><value>Aviso: hojas ocultas que no están en el resultado: {0}.</value></data>
+  <data name="OmittedHiddenSlides" xml:space="preserve"><value>Aviso: diapositivas ocultas que no están en el resultado: {0}.</value></data>
+  <data name="OmittedHiddenText" xml:space="preserve"><value>Aviso: el texto oculto no está en el resultado.</value></data>
+  <data name="OmittedSpeakerNotes" xml:space="preserve"><value>Aviso: diapositivas cuyas notas del orador no están en el resultado: {0}.</value></data>
+  <data name="OmittedFormulas" xml:space="preserve"><value>Aviso: fórmulas sin valor guardado, que quedan en blanco: {0}. Abre el archivo con un programa de hojas de cálculo y guárdalo.</value></data>
 </root>
